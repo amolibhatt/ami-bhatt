@@ -1,0 +1,205 @@
+.main {
+    background-color: var(--color-background);
+}
+
+/* Hero Section - Full Screen Cinematic */
+.hero {
+    position: relative;
+    height: 92vh;
+    /* Almost full viewport */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    /* Bottom aligned text like Apple */
+    padding-bottom: 6rem;
+    overflow: hidden;
+    background-color: #000;
+    /* Fallback */
+}
+
+.heroImage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0.9;
+}
+
+.heroContent {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    color: white;
+    max-width: 800px;
+    animation: floatUp 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes floatUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heroTitle {
+    font-size: 3.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.heroSubtitle {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.linkGroup {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.ctaButton {
+    background-color: #0071e3;
+    /* Classic clean blue or just white */
+    background-color: white;
+    color: black;
+    padding: 0.8rem 1.8rem;
+    font-size: 1rem;
+    border-radius: 980px;
+    /* Pill shape */
+    font-weight: 500;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.ctaButton:hover {
+    transform: scale(1.02);
+    background-color: #f5f5f7;
+}
+
+.secondaryLink {
+    color: #2997ff;
+    font-size: 1.1rem;
+    padding: 0.8rem 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.secondaryLink:hover {
+    text-decoration: underline;
+}
+
+/* Bento Grid Section */
+.categoriesSection {
+    padding: 8rem 5%;
+    max-width: 1600px;
+    /* Wide */
+    margin: 0 auto;
+}
+
+.sectionHeader {
+    margin-bottom: 4rem;
+}
+
+.sectionTitle {
+    font-size: 3rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.categoriesGrid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(2, 500px);
+    /* Fixed height rows for bento look */
+    gap: 20px;
+}
+
+/* Bento Cells */
+.categoryCard {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.categoryCard:hover {
+    transform: scale(1.01);
+    box-shadow: var(--shadow-md);
+}
+
+/* Specific Bento Layout */
+.largeCell {
+    grid-column: span 8;
+}
+
+.tallCell {
+    grid-column: span 4;
+    grid-row: span 2;
+}
+
+.mediumCell {
+    grid-column: span 4;
+}
+
+.catImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.categoryCard:hover .catImage {
+    transform: scale(1.03);
+}
+
+.catOverlay {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    color: white;
+    /* Depends on image brightness, maybe dark for some */
+    z-index: 2;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.catOverlay.darkText {
+    color: #1d1d1f;
+    text-shadow: none;
+}
+
+.catTitle {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.catLink {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+    .categoriesGrid {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .categoryCard {
+        height: 400px;
+    }
+}

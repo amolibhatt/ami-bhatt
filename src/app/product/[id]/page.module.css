@@ -1,0 +1,124 @@
+.container {
+    padding: 4rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 90vh;
+    display: flex;
+    gap: 6rem;
+    align-items: flex-start;
+    padding-top: 6rem;
+    /* Space for fixed navbar */
+}
+
+/* Image Section - Clean and Large */
+.imageWrapper {
+    flex: 1.2;
+    position: relative;
+    aspect-ratio: 1;
+    /* Square imagery looks modern */
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.productImage {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+.productImage:hover {
+    transform: scale(1.02);
+}
+
+/* Details Section - Sticky */
+.detailsWrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 100px;
+}
+
+.newLabel {
+    color: #bf4800;
+    /* Apple-style 'New' color */
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.price {
+    font-size: 1.5rem;
+    color: var(--color-text);
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+}
+
+.descriptionSection {
+    margin-bottom: 3rem;
+}
+
+.descriptionTitle {
+    display: none;
+    /* Hide label for cleaner look */
+}
+
+.description {
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    font-size: 1.05rem;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: auto;
+}
+
+/* We need to style the AddToCartButton if it's external, or just wrap it */
+/* Since AddToCartButton has inline styles, we need to update it or override it via global button resets if possible.
+   But better to update the component file itself later. Use wrapper for now. */
+
+.wishlistBtn {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--color-surface);
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--color-text);
+}
+
+.wishlistBtn:hover {
+    background: #e5e5ea;
+}
+
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        padding-top: 2rem;
+        gap: 3rem;
+    }
+
+    .detailsWrapper {
+        position: static;
+    }
+}

@@ -1,0 +1,89 @@
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--glass-bg);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: all 0.3s ease;
+}
+
+/* Hide top bar for cleaner look, or make it very subtle. Let's hide it for "Apple" minimalism */
+.topBar {
+    display: none;
+}
+
+.mainNav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 3%;
+    /* Wider layout */
+    height: 54px;
+    /* Fixed smaller height like Apple */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    letter-spacing: -0.02em;
+    text-transform: none;
+    /* Removed uppercase */
+}
+
+.navLinks {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+}
+
+.navLink {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #333;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    /* Removed uppercase */
+}
+
+.navLink:hover {
+    opacity: 1;
+    color: #000;
+}
+
+.navLink::after {
+    display: none;
+    /* Remove underline animation */
+}
+
+.actions {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.actionBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--color-text);
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+
+.actionBtn:hover {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .navLinks {
+        display: none;
+    }
+}
